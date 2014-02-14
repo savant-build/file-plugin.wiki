@@ -1,5 +1,16 @@
 The file plugin provides a number of methods that help you deal with files and archives.
 
+# Loading the Plugin
+
+Here is how you load this plugin:
+
+```groovy
+file = loadPlugin(id: "org.savantbuild.plugin:file:0.1.0")
+```
+
+
+# FileSets
+
 Most of the methods on the file plugin use FileSets to identify files. The fileSet and optionalFileSet methods allow you to specify files that are either required or optional. If a required FileSet references a **dir** that doesn't exist, an exception will be thrown.
 
 You can also reduce a FileSet by supplying it with a list of patterns to include. These patterns are Regular Expressions (NOT Ant style expressions). These are specified via the **includePatterns** parameter.
