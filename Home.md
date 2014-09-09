@@ -1,5 +1,8 @@
 The file plugin provides a number of methods that help you deal with files and archives.
 
+**LATEST VERSION: 0.1.0**
+
+
 # Loading the Plugin
 
 Here is how you load this plugin:
