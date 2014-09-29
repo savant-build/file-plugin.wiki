@@ -98,10 +98,10 @@ file.copy(to: "build/distributions/bin") {
 
 The **copyFile** allows you to copy a single file to another location. It takes these parameters:
 
-|name|description|type|required|
-|--|--|--|--|
-|file|The name of the file to copy|String/Path|true|
-|to|The name of the target file (NOT a directory) to copy to.|String/Path|true|
+| name | description | type | required |
+| -- | -- | -- | -- |
+| file | The name of the file to copy | String/Path | true |
+| to | The name of the target file (NOT a directory) to copy to. | String/Path | true |
 
 Here is an example of calling this method:
 
