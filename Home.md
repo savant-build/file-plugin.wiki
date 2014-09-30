@@ -20,21 +20,25 @@ You can also reduce a FileSet by supplying it with a list of patterns to include
 
 Here are the attributes you can supply to FileSets:
 
-* dir - (required) The directory on the local file system that is the base of the FileSet. The files in the FileSet are loaded from this directory.
-* includePatterns - (optional) A list of regular expressions that reduce the files included in the FileSet. Only files that match the regular expression are included.
-* excludePatterns - (optional) A list of regular expressions that reduce the files included in the FileSet. Files that match the regular expression are excluded.
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| dir | The directory on the local file system that is the base of the FileSet. The files in the FileSet are loaded from this directory. | String or Path | true |
+| includePatterns | A list of regular expressions that reduce the files included in the FileSet. Only files that match the regular expression are included. | List\<String> or List\<Pattern> | false |
+| excludePatterns | A list of regular expressions that reduce the files included in the FileSet. Files that match the regular expression are excluded. | List\<String> or List\<Pattern> | false |
 
 # ArchiveFileSet
 
 The **tar** and **zip** methods allow you to supply specialized FileSets in order to provide more information about how files and directories are stored inside TAR and ZIP files. Here are the attributes you can supply to the ArchiveFileSet:
 
-* dir - (required) A String (or Path) that defines the directory on the local file system that is the base of the FileSet. The files in the FileSet are loaded from this directory.
-* prefix - (optional) A String that defines the prefix for the files in the FileSet when they are added to the package.
-* mode - (optional) An integer that defines the Unix file mode for the files in the FileSet. This must be a Unix hex mask like **0x744**. This defaults to the mode of the files on the local file system.
-* userName - (optional) A String that defines the user name to use for the files in the FileSet. Defaults to the user name of the files on the local file system.
-* groupName - (optional) A String that defines the group name to use for the files in the FileSet. Defaults to the group of the files on the local file system.
-* includePatterns - (optional) A list of regular expressions (Pattern) that reduce the files included in the FileSet. Only files that match the regular expression are included.
-* excludePatterns - (optional) A list of regular expressions (Pattern) that reduce the files included in the FileSet. Files that match the regular expression are excluded.
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| dir | The directory on the local file system that is the base of the FileSet. The files in the FileSet are loaded from this directory. | String or Path | true |
+| prefix | The prefix for the files in the FileSet when they are added to the package. | String | false |
+| mode | The Unix file mode for the files in the FileSet. This must be a Unix hex mask like **0x744**. This defaults to the mode of the files on the local file system. | Hex | false |
+| userName | The user name to use for the files in the FileSet. Defaults to the user name of the files on the local file system. | String | false |
+| groupName | The group name to use for the files in the FileSet. Defaults to the group of the files on the local file system. | String | false |
+| includePatterns | A list of regular expressions that reduce the files included in the FileSet. Only files that match the regular expression are included. | List\<Pattern> or List\<String> | false |
+| excludePatterns | A list of regular expressions that reduce the files included in the FileSet. Files that match the regular expression are excluded. | List\<Pattern> or List\<String> | false |
 
 # Filter Definitions
 
@@ -42,14 +46,18 @@ Some methods on this plugin also take Filter definitions. A filter consists of a
 
 Here are the attribute you can supply to Filter definitions:
 
-* token - (required) A String that defines the token to filter.
-* value - (required) A String that defines the value to replace the token with.
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| token | Defines the token to filter. | String | true |
+| value | Defines the value to replace the token with. | String | true |
 
 # Appending to a File
 
 The **append** method allows you to append the contents of files to another file. It takes 1 or more FileSets inside its closure. It also takes these parameters:
 
-* to - (required) The name of the file to append to. This file is created it if doesn't exist.
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| to | The name of the file to append to. This file is created it if doesn't exist. | String or Path | true |
 
 Here is an example of calling this method:
 
@@ -123,7 +131,9 @@ file.delete {
 
 The **jar** method on the file plugin allows you to create Jar files. It takes 1 or more FileSets inside its closure. It also takes these parameters:
 
-* file - (required) The name of the target JAR file to create. If this file already exists it is replaced.
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| file | The name of the target JAR file to create. If this file already exists it is replaced. | String or Path | true |
 
 Here is an example of using this method:
 
@@ -140,7 +150,9 @@ This add all of the files in the **src/main/java** directory to the jar file **b
 
 The **mkdir** allows you to create a directory. It takes these parameters:
 
-* dir - (required) The name of the directory to create.
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| dir | The name of the directory to create. | String or Path | true |
 
 Here is an example of calling this method:
 
@@ -152,7 +164,9 @@ file.mkdir(dir: "build/test")
 
 The **prune** method on the file plugin allows you to delete a directory and everything inside it. It takes these parameters:
 
-* dir - (required) The name of the directory to delete.
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| dir | The name of the directory to delete. | String or Path | true |
 
 Here is an example of using this method:
 
@@ -177,8 +191,10 @@ file.rename {
 
 The **symlink** method allows you to create symlinks. You almost never need to unlink a symlink because Savant almost never traverses symlinks. This method takes these parameters:
 
-* target - (required) The target for the symlink
-* link - (required) The link name
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| target | The target for the symlink. | String or Path | true |
+| link | The link name | String or Path | true |
 
 Here is an example of calling this method:
 
@@ -190,8 +206,10 @@ file.symlink(target: "build/classes/main", link: "/tmp/foo/bar")
 
 The **tar** method on the file plugin allows you to create Tarballs. This method takes these parameters:
 
-* file - (required) The name of the TAR file to create.
-* compress - (optional) Determines if the TAR file is GZip compressed as well. If you don't specify this parameter, the compress is inferred from the name of the tar file. If it ends in .gz compress will be used.
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| file | The name of the TAR file to create.  | String or Path | true |
+| compress | Determines if the TAR file is GZip compressed as well. If you don't specify this parameter, the compress is inferred from the name of the tar file. If it ends in .gz compress will be used.  | boolean | false |
 
 Here is an example of using this method:
 
@@ -215,8 +233,10 @@ file.tar(file: "build/tars/foobar.tar.gz", compress: true) {
 
 The **unjar** method allows you to extract a JAR file. This method takes these parameters:
 
-* file - (required) The JAR file to extract.
-* to - (required) The directory to extract the JAR file to.
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| file | The JAR file to extract.  | String or Path | true |
+| to | The directory to extract the JAR file to.  | String or Path | true |
 
 Here is an example of calling this method;
 
@@ -228,8 +248,10 @@ file.unjar(file: "build/jars/foobar.jar", to: "build/output")
 
 The **untar** method allows you to extract a TAR file. This method takes these parameters:
 
-* file - (required) The TAR file to extract.
-* to - (required) The directory to extract the TAR file to.
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| file | The TAR file to extract. | String or Path | true |
+| to | The directory to extract the TAR file to. | String or Path | true |
 
 Here is an example of calling this method;
 
@@ -241,8 +263,10 @@ file.untar(file: "build/tars/foobar.tar.gz", to: "build/output")
 
 The **unzip** method allows you to extract a ZIP file. This method takes these parameters:
 
-* file - (required) The ZIP file to extract.
-* to - (required) The directory to extract the ZIP file to.
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| file | The ZIP file to extract. | String or Path | true |
+| to | The directory to extract the ZIP file to. | String or Path | true |
 
 Here is an example of calling this method;
 
@@ -252,7 +276,13 @@ file.unzip(file: "build/zips/foobar.zip", to: "build/output")
 
 # Zipping Files
 
-The **zip** method on the file plugin allows you to create ZIP files. The files in the ZIP retain the mode of the original file, but not the owner and group. Here is an example of using this method:
+The **zip** method on the file plugin allows you to create ZIP files. The files in the ZIP retain the mode of the original file, but not the owner and group. This method takes these parameters:
+
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| file | The name of the ZIP file to create. | String or Path | true |
+
+Here is an example of using this method:
 
 ```groovy
 file.tar(file: "build/zips/foobar.zip") {
@@ -260,12 +290,14 @@ file.tar(file: "build/zips/foobar.zip") {
 }
 ```
 
-This adds all of the files in the **src/main/java** directory to the tarball **build/tars/foobar.tar.gz**. This also compresses the tarball.
+This adds all of the files in the **src/main/java** directory to the ZIP  **build/tars/foobar.zip**.
 
 You can also supply ArchiveFileSets to the **zip** method. These are called zipFileSets. Here is an example of using zipFileSets:
 
 ```groovy
 file.zip(file: "build/zips/foobar.zip") {
-  tarFileSet(dir: "src/main/java", prefix: "/usr/local/foobar", mode: 0x744, userName: "root", groupName: "root")
+  zipFileSet(dir: "src/main/java", prefix: "/usr/local/foobar", mode: 0x744)
 }
 ```
+
+The **userName** and **groupName** attributes for ArchiveFileSets are allowed here but the ZIP method does not support them yet. The JDK implementation for ZIP files does support them, but lacks support for Unix mode. Likewise, the Ant ZIP implementation supports Unix file mode, but lacks support for ownership. We opted to use the Ant implementation until we can afford the time to write our own that supports everything in modern ZIP files.
