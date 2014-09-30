@@ -1,9 +1,11 @@
+# File Plugin
+
 The file plugin provides a number of methods that help you deal with files and archives.
 
 **LATEST VERSION: 0.2.0**
 
 
-# Loading the Plugin
+## Loading the Plugin
 
 Here is how you load this plugin:
 
@@ -12,7 +14,7 @@ file = loadPlugin(id: "org.savantbuild.plugin:file:0.2.0")
 ```
 
 
-# FileSets
+## FileSets
 
 Most of the methods on the file plugin use FileSets to identify files. The fileSet and optionalFileSet methods allow you to specify files that are either required or optional. If a required FileSet references a **dir** that doesn't exist, an exception will be thrown.
 
@@ -26,7 +28,7 @@ Here are the attributes you can supply to FileSets:
 | includePatterns | A list of regular expressions that reduce the files included in the FileSet. Only files that match the regular expression are included. | List\<String> or List\<Pattern> | false |
 | excludePatterns | A list of regular expressions that reduce the files included in the FileSet. Files that match the regular expression are excluded. | List\<String> or List\<Pattern> | false |
 
-# ArchiveFileSet
+## ArchiveFileSet
 
 The **tar** and **zip** methods allow you to supply specialized FileSets in order to provide more information about how files and directories are stored inside TAR and ZIP files. Here are the attributes you can supply to the ArchiveFileSet:
 
@@ -40,7 +42,7 @@ The **tar** and **zip** methods allow you to supply specialized FileSets in orde
 | includePatterns | A list of regular expressions that reduce the files included in the FileSet. Only files that match the regular expression are included. | List\<Pattern> or List\<String> | false |
 | excludePatterns | A list of regular expressions that reduce the files included in the FileSet. Files that match the regular expression are excluded. | List\<Pattern> or List\<String> | false |
 
-# Filter Definitions
+## Filter Definitions
 
 Some methods on this plugin also take Filter definitions. A filter consists of a token and a value. The token is replaced with the value for operations like rename or filtering while copying.
 
@@ -51,7 +53,7 @@ Here are the attribute you can supply to Filter definitions:
 | token | Defines the token to filter. | String | true |
 | value | Defines the value to replace the token with. | String | true |
 
-# Appending to a File
+## Appending to a File
 
 The **append** method allows you to append the contents of files to another file. It takes 1 or more FileSets inside its closure. It also takes these parameters:
 
@@ -67,7 +69,7 @@ file.append(to: "some-file.txt") {
 }
 ```
 
-# Copying Files
+## Copying Files
 
 The **copy** method on the file plugin allows you to copy files between directories. This method takes 1 or more FileSets inside its closure. It also takes these parameters:
 
@@ -102,7 +104,7 @@ file.copy(to: "build/distributions/bin") {
 }
 ```
 
-# Copy a Single File
+## Copy a Single File
 
 The **copyFile** allows you to copy a single file to another location. It takes these parameters:
 
@@ -117,7 +119,7 @@ Here is an example of calling this method:
 file.copyFile(file: "some-file.txt", to: "build/some-file-renamed.txt")
 ```
 
-# Deleting Files
+## Deleting Files
 
 The **delete** method allows you to delete 0 or more files. It takes 1 or more FileSets inside its closure. Here is an example of calling this method:
 
@@ -127,7 +129,7 @@ file.delete {
 }
 ```
 
-# Jarring Files
+## Jarring Files
 
 The **jar** method on the file plugin allows you to create Jar files. It takes 1 or more FileSets inside its closure. It also takes these parameters:
 
@@ -146,7 +148,7 @@ file.jar(file: "build/jars/foobar.jar") {
 
 This add all of the files in the **src/main/java** directory to the jar file **build/jars/foobar.jar**. It also optionally adds all of the files from the **build/output** directory to the jar file if that directory exists.
 
-# Making a Directory
+## Making a Directory
 
 The **mkdir** allows you to create a directory. It takes these parameters:
 
@@ -160,7 +162,7 @@ Here is an example of calling this method:
 file.mkdir(dir: "build/test")
 ```
 
-# Pruning
+## Pruning
 
 The **prune** method on the file plugin allows you to delete a directory and everything inside it. It takes these parameters:
 
@@ -176,7 +178,7 @@ file.prune(dir: "build/classes/main")
 
 **NOTE**: This method correctly handles symlinks by removing the link. This DOES NOT traverse symlinks.
 
-# Renaming Files
+## Renaming Files
 
 The **rename** method allows you to rename multiple files at the same time. This takes 1 or more FileSets inside its closure. It renames based on 1 or more Filter definitions that are also provided inside the closure. Here is an example of calling this method:
 
@@ -187,7 +189,7 @@ file.rename {
 }
 ```
 
-# Creating Symlinks
+## Creating Symlinks
 
 The **symlink** method allows you to create symlinks. You almost never need to unlink a symlink because Savant almost never traverses symlinks. This method takes these parameters:
 
@@ -202,7 +204,7 @@ Here is an example of calling this method:
 file.symlink(target: "build/classes/main", link: "/tmp/foo/bar")
 ```
 
-# Tarring Files
+## Tarring Files
 
 The **tar** method on the file plugin allows you to create Tarballs. This method takes these parameters:
 
@@ -229,7 +231,7 @@ file.tar(file: "build/tars/foobar.tar.gz", compress: true) {
 }
 ```
 
-# Unjar Files
+## Unjar Files
 
 The **unjar** method allows you to extract a JAR file. This method takes these parameters:
 
@@ -244,7 +246,7 @@ Here is an example of calling this method;
 file.unjar(file: "build/jars/foobar.jar", to: "build/output")
 ```
 
-# Untar Files
+## Untar Files
 
 The **untar** method allows you to extract a TAR file. This method takes these parameters:
 
@@ -259,7 +261,7 @@ Here is an example of calling this method;
 file.untar(file: "build/tars/foobar.tar.gz", to: "build/output")
 ```
 
-# Unzip Files
+## Unzip Files
 
 The **unzip** method allows you to extract a ZIP file. This method takes these parameters:
 
@@ -274,7 +276,7 @@ Here is an example of calling this method;
 file.unzip(file: "build/zips/foobar.zip", to: "build/output")
 ```
 
-# Zipping Files
+## Zipping Files
 
 The **zip** method on the file plugin allows you to create ZIP files. The files in the ZIP retain the mode of the original file, but not the owner and group. This method takes these parameters:
 
