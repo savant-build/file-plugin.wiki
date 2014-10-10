@@ -2,7 +2,9 @@
 
 The file plugin provides a number of methods that help you deal with files and archives.
 
-**LATEST VERSION: 0.2.0**
+**LATEST VERSION: 0.3.0**
+
+**NOTE:** _The 0.3.0 version of this plugin is only compatible with Savant version 0.3.0 or higher. If you are running Savant version 0.2.x, use the 0.2.0 version of this plugin._
 
 
 ## Loading the Plugin
@@ -10,7 +12,7 @@ The file plugin provides a number of methods that help you deal with files and a
 Here is how you load this plugin:
 
 ```groovy
-file = loadPlugin(id: "org.savantbuild.plugin:file:0.2.0")
+file = loadPlugin(id: "org.savantbuild.plugin:file:0.3.0")
 ```
 
 
